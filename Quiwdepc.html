@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quiz Sciences Physiques</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      background: #eaf4ff;
+      color: #111;
+    }
+
+    header {
+      background: #003b73;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    nav {
+      background: white;
+      padding: 12px;
+      text-align: center;
+      border-bottom: 2px solid #93c5fd;
+    }
+
+    nav button, .btn {
+      background: #0f65b7;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    nav button:hover, .btn:hover {
+      background: #084d8f;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+
+    .page { display: none; }
+    .active { display: block; }
+
+    .card {
+      background: white;
+      border: 2px solid #93c5fd;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0, 59, 115, 0.15);
+    }
+
+    h2, h3 {
+      color: #003b73;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #60a5fa;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      background: #f8fbff;
+      border: 2px solid #93c5fd;
+      border-left: 7px solid #2563eb;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .question-title {
+      font-weight: bold;
+      color: #003b73;
+      margin-bottom: 8px;
+    }
+
+    .question p {
+      margin: 8px 0 12px;
+      line-height: 1.4;
+    }
+
+    label {
+      display: block;
+      padding: 9px;
+      margin: 6px 0;
+      background: #e0f2fe;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    label:hover {
+      background: #bfdbfe;
+      border-color: #60a5fa;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: #003b73;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid #93c5fd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: #003b73;
+      color: white;
+    }
+
+    .details-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .score-box {
+      background: #dbeafe;
+      border: 2px solid #2563eb;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #003b73;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .answer-correct {
+      background: #d1fae5;
+      border: 2px solid #16a34a;
+      color: #166534;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .answer-wrong {
+      background: #fee2e2;
+      border: 2px solid #dc2626;
+      color: #991b1b;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .good-answer {
+      background: #eff6ff;
+      border-left: 5px solid #2563eb;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 6px;
+      color: #003b73;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Quiz de Sciences Physiques</h1>
+  <p>Mohammed Gharghar presente</p>
+</header>
+
+<nav>
+  <button onclick="showPage('homePage')">Accueil</button>
+  <button onclick="showPage('dataPage')">Saisie</button>
+  <button onclick="showPage('historyPage')">Historique</button>
+</nav>
+
+<div class="container">
+
+  <!-- PAGE ACCUEIL -->
+  <section id="homePage" class="page active">
+    <div class="card">
+      <h2>Bienvenue</h2>
+      <p>
+        Le site propose un quiz de sciences physiques composé de 21 questions.
+        Les questions sont classées par difficulté croissante.
+      </p>
+
+      <p>
+        Questions 1 à 7 : 1 point chacune<br>
+        Questions 8 à 14 : 2 points chacune<br>
+        Questions 15 à 21 : 3 points chacune
+      </p>
+
+      <p>
+        Le score final est calculé sur 42, puis converti en note sur 10.
+      </p>
+
+      <button class="btn" onclick="showPage('dataPage')">Commencer</button>
+    </div>
+  </section>
+
+  <!-- PAGE SAISIE -->
+  <section id="dataPage" class="page">
+    <div class="card">
+      <h2>Saisie des informations</h2>
+      <p>Veuillez entrer le nom du participant avant de commencer le quiz.</p>
+
+      <input type="text" id="participantName" placeholder="Nom du participant" />
+
+      <button class="btn" onclick="startQuiz()">Passer au quiz</button>
+    </div>
+  </section>
+
+  <!-- PAGE QUIZ -->
+  <section id="quizPage" class="page">
+    <div class="card">
+      <h2>Questions du quiz</h2>
+      <p id="currentParticipant"></p>
+
+      <form id="quizForm"></form>
+
+      <button class="submit-btn" onclick="submitQuiz()">Soumettre le quiz</button>
+    </div>
+  </section>
+
+  <!-- PAGE HISTORIQUE -->
+  <section id="historyPage" class="page">
+    <div class="card">
+      <h2>Historique des participations</h2>
+      <div id="historyContent"></div>
+    </div>
+  </section>
+
+  <!-- PAGE DETAIL -->
+  <section id="detailPage" class="page">
+    <div class="card">
+      <h2>Détail de la participation</h2>
+      <div id="detailContent"></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  let currentName = "";
+
+  const questions = [
+    ["Quel est l’état de l’eau à 100°C à pression normale ?", ["Solide", "Liquide", "Gazeux", "Plasma"], 2],
+    ["Quelle particule possède une charge négative ?", ["Proton", "Neutron", "Électron", "Noyau"], 2],
+    ["Quelle planète est la plus proche du Soleil ?", ["Terre", "Mars", "Mercure", "Vénus"], 2],
+    ["Quelle grandeur mesure le changement de position dans le temps ?", ["Masse", "Vitesse", "Température", "Volume"], 1],
+    ["Quel gaz est nécessaire à la combustion ?", ["Dioxygène", "Diazote", "Dioxyde de carbone", "Hélium"], 0],
+    ["Quel appareil mesure l’intensité électrique ?", ["Voltmètre", "Ampèremètre", "Thermomètre", "Balance"], 1],
+    ["Quelle force attire les objets vers la Terre ?", ["Force magnétique", "Gravitation", "Force nucléaire", "Force électrique"], 1],
+
+    ["Quelle est l’unité de la force ?", ["Joule", "Watt", "Newton", "Pascal"], 2],
+    ["Quelle formule représente la vitesse moyenne ?", ["v = d / t", "v = m × a", "v = F / S", "v = E / t"], 0],
+    ["Quel est le symbole chimique du sodium ?", ["S", "Na", "So", "N"], 1],
+    ["Quelle planète est connue pour ses anneaux ?", ["Jupiter", "Saturne", "Mars", "Neptune"], 1],
+    ["Dans un circuit en série, que devient l’intensité ?", ["Elle est identique partout", "Elle disparaît", "Elle double", "Elle dépend du fil"], 0],
+    ["Quelle est la formule de la deuxième loi de Newton ?", ["E = mc²", "F = m × a", "P = m × g", "U = R × I"], 1],
+    ["Quelle transformation produit du CO₂ et de l’eau ?", ["Fusion", "Combustion complète", "Évaporation", "Solidification"], 1],
+
+    ["Quelle est l’unité de l’énergie ?", ["Newton", "Joule", "Ampère", "Volt"], 1],
+    ["Quelle relation correspond à la loi d’Ohm ?", ["U = R × I", "F = m × a", "P = m × g", "E = P × t"], 0],
+    ["Pourquoi les astronautes semblent-ils flotter dans l’ISS ?", ["Aucune gravité", "Chute libre permanente", "Air qui pousse", "Plus de masse"], 1],
+    ["Quel type d’énergie possède un objet en mouvement ?", ["Thermique", "Cinétique", "Chimique", "Nucléaire"], 1],
+    ["Quel phénomène sépare la lumière blanche avec un prisme ?", ["Réflexion", "Diffraction", "Dispersion", "Fusion"], 2],
+    ["Dans une réaction équilibrée, que conserve-t-on ?", ["La couleur", "La masse totale", "Le volume exact", "La température"], 1],
+    ["Pourquoi une étoile brille-t-elle ?", ["Combustion du bois", "Fusion nucléaire", "Réflexion terrestre", "Évaporation"], 1]
+  ];
+
+  function showPage(id) {
+    document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+
+    if (id === "historyPage") displayHistory();
+  }
+
+  function getPoints(index) {
+    if (index < 7) return 1;
+    if (index < 14) return 2;
+    return 3;
+  }
+
+  function startQuiz() {
+    const name = document.getElementById("participantName").value.trim();
+
+    if (!name) {
+      alert("Veuillez entrer le nom du participant.");
+      return;
+    }
+
+    currentName = name;
+    document.getElementById("currentParticipant").textContent = "Participant : " + currentName;
+
+    loadQuiz();
+    showPage("quizPage");
+  }
+
+  function loadQuiz() {
+    const form = document.getElementById("quizForm");
+    form.innerHTML = "";
+
+    questions.forEach((q, index) => {
+      const div = document.createElement("div");
+      div.className = "question";
+
+      div.innerHTML = `
+        <div class="question-title">
+          Question ${index + 1} - ${getPoints(index)} point(s)
+        </div>
+
+        <p>${q[0]}</p>
+
+        ${q[1].map((option, i) => `
+          <label>
+            <input type="radio" name="q${index}" value="${i}">
+            ${option}
+          </label>
+        `).join("")}
+      `;
+
+      form.appendChild(div);
+    });
+  }
+
+  function submitQuiz() {
+    let score = 0;
+    const answers = [];
+
+    questions.forEach((q, index) => {
+      const selected = document.querySelector(`input[name="q${index}"]:checked`);
+      const selectedValue = selected ? Number(selected.value) : null;
+      const correct = q[2];
+      const isCorrect = selectedValue === correct;
+      const points = getPoints(index);
+
+      if (isCorrect) score += points;
+
+      answers.push({
+        question: q[0],
+        options: q[1],
+        selected: selectedValue,
+        correct: correct,
+        isCorrect: isCorrect,
+        points: points
+      });
+    });
+
+    const note = ((score / 42) * 10).toFixed(2);
+
+    const participation = {
+      id: Date.now(),
+      name: currentName,
+      score: score,
+      note: note,
+      date: new Date().toLocaleString("fr-FR"),
+      answers: answers
+    };
+
+    const history = JSON.parse(localStorage.getItem("quizHistory")) || [];
+    history.push(participation);
+    localStorage.setItem("quizHistory", JSON.stringify(history));
+
+    showDetails(participation.id);
+  }
+
+  function displayHistory() {
+    const history = JSON.parse(localStorage.getItem("quizHistory")) || [];
+    const container = document.getElementById("historyContent");
+
+    if (history.length === 0) {
+      container.innerHTML = "<p>Aucune participation enregistrée.</p>";
+      return;
+    }
+
+    container.innerHTML = `
+      <table>
+        <tr>
+          <th>Nom</th>
+          <th>Date</th>
+          <th>Score</th>
+          <th>Note</th>
+          <th>Détail</th>
+        </tr>
+
+        ${history.map(item => `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.date}</td>
+            <td>${item.score}/42</td>
+            <td>${item.note}/10</td>
+            <td>
+              <button class="details-btn" onclick="showDetails(${item.id})">
+                Voir
+              </button>
+            </td>
+          </tr>
+        `).join("")}
+      </table>
+    `;
+  }
+
+  function showDetails(id) {
+    const history = JSON.parse(localStorage.getItem("quizHistory")) || [];
+    const item = history.find(p => p.id === id);
+
+    const container = document.getElementById("detailContent");
+
+    container.innerHTML = `
+      <div class="score-box">
+        Participant : ${item.name}<br>
+        Score : ${item.score}/42<br>
+        Note : ${item.note}/10<br>
+        Date : ${item.date}
+      </div>
+
+      ${item.answers.map((a, index) => `
+        <div class="question">
+          <div class="question-title">
+            Question ${index + 1} - ${a.points} point(s)
+          </div>
+
+          <p>${a.question}</p>
+
+          <p>
+            Réponse choisie :
+            <strong>
+              ${a.selected !== null ? a.options[a.selected] : "Aucune réponse"}
+            </strong>
+          </p>
+
+          <div class="${a.isCorrect ? 'answer-correct' : 'answer-wrong'}">
+            ${a.isCorrect ? "Réponse vraie" : "Réponse fausse"}
+          </div>
+
+          <div class="good-answer">
+            Bonne réponse : ${a.options[a.correct]}
+          </div>
+        </div>
+      `).join("")}
+    `;
+
+    showPage("detailPage");
+  }
+</script>
+
+</body>
+</html>
